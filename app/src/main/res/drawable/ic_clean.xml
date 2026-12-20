@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+  <!-- the Clean sparkle: a big outlined four-point star with a small one at its top right -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="@android:color/white"
+      android:strokeWidth="1.7"
+      android:strokeLineJoin="round"
+      android:pathData="M9.5,6.5Q10.6,12.9 17,14Q10.6,15.1 9.5,21.5Q8.4,15.1 2,14Q8.4,12.9 9.5,6.5Z"/>
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="@android:color/white"
+      android:strokeWidth="1.7"
+      android:strokeLineJoin="round"
+      android:pathData="M18,2.7Q18.5,6 21.8,6.5Q18.5,7 18,10.3Q17.5,7 14.2,6.5Q17.5,6 18,2.7Z"/>
+</vector>

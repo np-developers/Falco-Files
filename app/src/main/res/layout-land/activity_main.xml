@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- horizontal: navigation rail on the left (icons only, like the Windows Explorer navigation pane) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <com.fm.files.RailNav
+        android:id="@+id/rail"
+        android:layout_width="64dp" android:layout_height="match_parent" />
+
+    <FrameLayout android:id="@+id/main_right" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/pager"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+        <!-- the portrait bars stay in the tree (the code looks them up) but never show -->
+        <com.fm.files.CapsuleNav
+            android:id="@+id/capsule"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <com.fm.files.ClassicNav
+            android:id="@+id/classic"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

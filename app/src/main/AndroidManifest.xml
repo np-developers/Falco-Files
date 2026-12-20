@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- floating file bubble (More > Add to bubble) draws over other apps -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Large apps / Unused apps: real app size (data + cache) and last-used time. The person grants it in Settings > Usage access; Play needs a declaration (PLAY_STORE_UPLOAD.txt, C-6) -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <!-- Play Store: QUERY_ALL_PACKAGES is not used (Play only allows it after a special review). The app only sees what it really needs: -->
+    <queries>
+        <!-- every app that has a launcher icon = the Apps page (Installed apps / System apps) -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- "is there an app that can open this file?" (any file type) and opening web links / sharing -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <!-- video editor apps (Edit button in the video viewer) -->
+        <intent>
+            <action android:name="android.intent.action.EDIT" />
+            <data android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.EDIT" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="video/*" />
+        </intent>
+        <!-- cloud / other drives (Google Drive, Dropbox ...): every app that offers its files to the system file picker -->
+        <intent>
+            <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+        </intent>
+        <!-- QuickChat (sibling app: send files to it) and Chrome (local web server pages) -->
+        <package android:name="com.quickchat.app" />
+        <package android:name="com.android.chrome" />
+    </queries>
+
+    <application
+        android:name=".FilesApp"
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:enableOnBackInvokedCallback="false"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FM">
+
+
+        <activity android:allowEmbedded="true" android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustNothing">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <activity android:allowEmbedded="true" android:name=".ShortcutPickActivity" android:exported="true" android:excludeFromRecents="true"
+            android:theme="@style/Theme.FM.Transparent" />
+        <activity android:allowEmbedded="true" android:name=".ShortcutOpenActivity" android:exported="true" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".FmWidget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/fm_widget_info" />
+        </receiver>
+        <activity android:allowEmbedded="true" android:name=".ShortcutEditActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:allowEmbedded="true" android:name=".PickActivity" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.fm.files.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- v358: "Falco Files" in the system file picker's "Open from" list (with the arrow, like the phone's Files app):
+             every upload / attach button (GET_CONTENT) can open Falco Files' own picker. See GetContentActivity. -->
+        <activity android:name=".GetContentActivity" android:exported="true" android:label="@string/app_name"
+            android:icon="@mipmap/ic_launcher" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <!-- share sheet: any app can share any file (or text) to "Falco Files"; the person picks the folder it is saved in (SaveHereActivity) -->
+        <activity android:name=".SaveHereActivity" android:exported="true" android:label="@string/app_name"
+            android:icon="@mipmap/ic_launcher" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@style/Theme.FM.Transparent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <activity android:allowEmbedded="true" android:name=".BrowserActivity" android:exported="false" android:windowSoftInputMode="adjustNothing" />
+        <activity android:allowEmbedded="true" android:name=".ProfileActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".ProfileEditActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".FolderIconsActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".TourActivity" android:exported="false" android:configChanges="keyboardHidden" />
+        <activity android:allowEmbedded="true" android:name=".ReorderActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".CleanActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".CleanListActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".StorageTreeActivity" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".CleanAppsActivity" android:exported="false" />
+        <receiver android:name=".FloatDismissReceiver" android:exported="false" />
+        <activity android:allowEmbedded="true" android:name=".MediaViewerActivity" android:exported="false"
+            android:theme="@style/Theme.FM.Viewer" android:supportsPictureInPicture="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <activity android:allowEmbedded="true" android:name=".FileViewerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <activity android:allowEmbedded="true" android:name=".MusicActivity" android:exported="false" android:launchMode="singleTop" />
+        <activity android:allowEmbedded="true" android:name=".SafePinActivity" android:exported="false" android:windowSoftInputMode="stateHidden" />
+        <activity android:allowEmbedded="true" android:name=".SearchActivity" android:exported="false" android:windowSoftInputMode="stateVisible|adjustNothing" />
+
+
+        <!-- floating window = the system bubble (long press on the eagle in Home), see FloatKit -->
+        <activity android:name=".BubbleMainActivity" android:exported="false" android:allowEmbedded="true" android:resizeableActivity="true"
+            android:documentLaunchMode="always" android:windowSoftInputMode="adjustNothing" />
+
+        <service android:name=".WebServerService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local web server so HTML files and projects open in the browser" />
+        </service>
+
+        <service android:name=".FtpService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="FTP server so files can be shared with a computer over Wi-Fi" />
+        </service>
+
+        <service android:name=".BubbleService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating bubble that holds files and lets the person drag them into any open app" />
+        </service>
+
+        <service android:name=".MusicService" android:exported="false" android:foregroundServiceType="mediaPlayback" android:stopWithTask="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- v358: shows "Falco Files" in the system file picker ("Open from" list of every upload / attach / save button).
+             Only the system picker can call it (MANAGE_DOCUMENTS); other apps just get the files the person chooses. See FmDocumentsProvider. -->
+        <provider
+            android:name=".FmDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+    </application>
+</manifest>

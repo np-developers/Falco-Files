@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- header / bottom options bar: the theme's Material surface (dark in dark mode, light in light mode), a little see-through -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/colorSurfaceContainerHigh" android:alpha="0.9" />
+</selector>

@@ -1,0 +1,83 @@
+plugins { id 'com.android.application' }
+
+// Play Store signing: put your upload key in keystore.properties (next to settings.gradle, never share it). Without that file the release build is simply unsigned.
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+// CPU types that get the native archive engines (7-Zip: 7z + rar, zstd). Every CPU type adds about 4 MB of native code, so only the ones phones really
+// use are packed: arm64-v8a (all new phones) + armeabi-v7a (old / 32-bit phones). x86 / x86_64 are emulators and a few tablets.
+// Smaller still: put   fm.abis=arm64-v8a   in gradle.properties (a 32-bit-only phone then can't install the app).
+def fmAbis = (project.findProperty('fm.abis') ?: 'arm64-v8a,armeabi-v7a').toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+
+android {
+    namespace 'com.fm.files'
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.fm.files"
+        minSdk 26
+        targetSdk 36
+        versionCode 18
+        versionName "2.6"
+        ndk { abiFilters.addAll(fmAbis) }
+    }
+    packaging {
+        // since AGP 8 the native libraries are stored RAW inside the APK (so the phone can map them without unpacking) - with the 7-Zip and zstd engines
+        // that alone made the APK about 14 MB bigger. Compressed they take roughly a third. The phone unpacks them when the app is installed, so the
+        // installed app is the same size as before; only the APK file (what you copy, share or upload) is smaller. The libraries are 16 KB page-size ready.
+        jniLibs { useLegacyPackaging = true }
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        // the debug build you install is NOT debuggable any more: a debuggable app runs with ART's debug mode on (slower code, no full AOT
+        // optimisation, slower scrolling and start). Same debug signing key, so it still installs over the old one.
+        debug { debuggable false }
+        // release: R8 shrinks + optimises the code and drops unused resources (smaller, faster app)
+        release {
+            if (ksFile.exists()) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    // a non-debuggable build makes Gradle run "lintVital" (release checks) and it stopped the build on setHasFixedSize: lint must never stop the build
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.caverock:androidsvg-aar:1.4'
+    implementation 'com.github.bumptech.glide:recyclerview-integration:4.16.0'
+    // archives. zip with password / AES-256: zip4j.  7z (password, AES-256, hidden names) + rar (extract, RAR4 + RAR5, password): the 7-Zip engine
+    // (native, 16 KB page-size ready).  tar.gz + tar.zst: commons-compress (tar) + zstd-jni (native zstd; the aar carries it for arm64, arm, x86, x86_64)
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
+    implementation 'com.github.omicronapps:7-Zip-JBinding-4Android:Release-16.02-2.03'
+    implementation 'org.apache.commons:commons-compress:1.27.1'
+    implementation 'com.github.luben:zstd-jni:1.5.7-12@aar'
+    // installs src/main/baseline-prof.txt on the phone at the first start (also for apps that do not come from Play): the app code is pre-compiled, so it opens and scrolls fast from the very beginning
+    implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
+    // video player (v326): the standard Media3 ExoPlayer instead of the old MediaPlayer - hardware decoder first, automatic fall-back to the phone's
+    // software decoder, async MediaCodec queueing, clean seeking. Pure Java (no native code), so nothing changes for the 16 KB page-size / ABI setup.
+    implementation 'androidx.media3:media3-exoplayer:1.5.1'
+}

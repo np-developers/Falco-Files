@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google(); mavenCentral()
+        // JitPack is used for ONE library only (the 7-Zip engine for Android): nothing else can come from there
+        maven { url 'https://jitpack.io'; content { includeGroup 'com.github.omicronapps' } }
+    }
+}
+rootProject.name = "FileManager"
+include ':app'

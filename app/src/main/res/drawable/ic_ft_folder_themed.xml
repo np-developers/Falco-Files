@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- folder icon painted with the app's (dynamic) theme colour: bold front and back, white paper sheet between -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="180dp"
+    android:viewportWidth="192"
+    android:viewportHeight="180">
+    <path android:fillColor="?attr/colorPrimary"
+        android:pathData="M 14 44 C 14 32.9 22.9 24 34 24 L 68 24 C 74.5 24 78.5 26.6 82 31.5 L 86 37 C 89 40.2 93 41.5 98 41.5 L 158 41.5 C 169.1 41.5 178 50.4 178 61.5 L 178 140 L 14 140 Z" />
+    <path android:fillColor="#40000000"
+        android:pathData="M 14 44 C 14 32.9 22.9 24 34 24 L 68 24 C 74.5 24 78.5 26.6 82 31.5 L 86 37 C 89 40.2 93 41.5 98 41.5 L 158 41.5 C 169.1 41.5 178 50.4 178 61.5 L 178 140 L 14 140 Z" />
+    <path android:fillColor="#F2FFFFFF"
+        android:pathData="M 32 54 H 160 A 6 6 0 0 1 166 60 V 84 H 26 V 60 A 6 6 0 0 1 32 54 Z" />
+    <path android:fillColor="?attr/colorPrimary"
+        android:pathData="M 34 68 H 158 A 20 20 0 0 1 178 88 V 142 A 20 20 0 0 1 158 162 H 34 A 20 20 0 0 1 14 142 V 88 A 20 20 0 0 1 34 68 Z" />
+</vector>

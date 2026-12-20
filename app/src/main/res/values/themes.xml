@@ -1,0 +1,238 @@
+<resources>
+    <style name="Theme.FM" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+        <item name="textAppearanceDisplayLarge">@style/TA.Display.L</item>
+        <item name="textAppearanceDisplayMedium">@style/TA.Display.M</item>
+        <item name="textAppearanceDisplaySmall">@style/TA.Display.S</item>
+        <item name="textAppearanceHeadlineLarge">@style/TA.Headline.L</item>
+        <item name="textAppearanceHeadlineMedium">@style/TA.Headline.M</item>
+        <item name="textAppearanceHeadlineSmall">@style/TA.Headline.S</item>
+        <item name="textAppearanceTitleLarge">@style/TA.Title.L</item>
+        <item name="textAppearanceTitleMedium">@style/TA.Title.M</item>
+        <item name="textAppearanceTitleSmall">@style/TA.Title.S</item>
+        <item name="textAppearanceBodyLarge">@style/TA.Body.L</item>
+        <item name="textAppearanceBodyMedium">@style/TA.Body.M</item>
+        <item name="textAppearanceBodySmall">@style/TA.Body.S</item>
+        <item name="textAppearanceLabelLarge">@style/TA.Label.L</item>
+        <item name="textAppearanceLabelMedium">@style/TA.Label.M</item>
+        <item name="textAppearanceLabelSmall">@style/TA.Label.S</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.FM.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.FM.BottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/FM.PopupMenu</item>
+        <item name="android:windowBackground">?attr/colorSurfaceContainer</item>
+        <item name="android:statusBarColor">?attr/colorSurfaceContainer</item>
+        <item name="android:navigationBarColor">?attr/colorSurfaceContainer</item>
+    </style>
+    <!-- the video / photo viewer uses the Material 3 Expressive theme (Material Components 1.14.0+): its Widget.Material3Expressive.* styles
+         (icon buttons that morph their corners while pressed) need Theme.Material3Expressive.*. The rest of the app stays on Theme.FM. -->
+    <style name="Theme.FM.Viewer" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+        <item name="textAppearanceDisplayLarge">@style/TA.Display.L</item>
+        <item name="textAppearanceDisplayMedium">@style/TA.Display.M</item>
+        <item name="textAppearanceDisplaySmall">@style/TA.Display.S</item>
+        <item name="textAppearanceHeadlineLarge">@style/TA.Headline.L</item>
+        <item name="textAppearanceHeadlineMedium">@style/TA.Headline.M</item>
+        <item name="textAppearanceHeadlineSmall">@style/TA.Headline.S</item>
+        <item name="textAppearanceTitleLarge">@style/TA.Title.L</item>
+        <item name="textAppearanceTitleMedium">@style/TA.Title.M</item>
+        <item name="textAppearanceTitleSmall">@style/TA.Title.S</item>
+        <item name="textAppearanceBodyLarge">@style/TA.Body.L</item>
+        <item name="textAppearanceBodyMedium">@style/TA.Body.M</item>
+        <item name="textAppearanceBodySmall">@style/TA.Body.S</item>
+        <item name="textAppearanceLabelLarge">@style/TA.Label.L</item>
+        <item name="textAppearanceLabelMedium">@style/TA.Label.M</item>
+        <item name="textAppearanceLabelSmall">@style/TA.Label.S</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.FM.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.FM.BottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/FM.PopupMenu</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.FM.Transparent" parent="Theme.FM">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- tonal icon buttons of the viewer: the normal tonal colour, a little see-through -->
+    <style name="Widget.FM.IconButton.Glass" parent="Widget.Material3Expressive.Button.IconButton.Tonal">
+        <item name="backgroundTint">@color/fm_btn_tonal_glass</item>
+    </style>
+    <!-- the small time bubble above the video line while it is touched -->
+    <style name="Widget.FM.SliderLabel" parent="Widget.Material3.Tooltip">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelSmall</item>
+        <item name="android:minWidth">24dp</item>
+        <item name="android:minHeight">24dp</item>
+        <item name="android:padding">6dp</item>
+    </style>
+    <style name="Anim.FM.Viewer" parent="@android:style/Animation.Activity" />
+    <style name="ThumbShape" parent="">
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="ToolbarTitleSmall" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="ToolbarTitleBig" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="ToolbarTitleTiny" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="ToolbarTitleCompact" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="ToolbarActionBtn" parent="Widget.AppCompat.ActionButton">
+        <item name="android:minWidth">40dp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+    <style name="ThemeOverlay.FM.Toolbar" parent="">
+        <item name="actionButtonStyle">@style/ToolbarActionBtn</item>
+    </style>
+    <style name="ArtShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">36dp</item>
+    </style>
+    <style name="CircleShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="Anim.Panel" parent="">
+        <item name="android:windowEnterAnimation">@anim/panel_in</item>
+        <item name="android:windowExitAnimation">@anim/panel_out</item>
+    </style>
+    <style name="Anim.PopupExit" parent="">
+        <item name="android:windowExitAnimation">@anim/popup_out</item>
+    </style>
+    <!-- no window animation at all: the smooth sheets move their own card (see Sheets.SmoothSheet) -->
+    <style name="Anim.None" parent="">
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
+    <style name="Anim.Sheet" parent="">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+    <style name="Anim.Menu" parent="">
+        <item name="android:windowEnterAnimation">@anim/menu_in</item>
+        <item name="android:windowExitAnimation">@anim/menu_out</item>
+    </style>
+    <style name="ThemeOverlay.FM.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:windowAnimationStyle">@style/Anim.Sheet</item>
+    </style>
+    <!-- full-screen see-through window of the Move to Bin / Delete card (ConfirmSheet): the card and its dim are drawn by the code, no window animation -->
+    <style name="FM.ConfirmSheet" parent="">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/Anim.None</item>
+    </style>
+    <style name="FM.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupAnimationStyle">@style/Anim.Menu</item>
+    </style>
+    <style name="Anim.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/dialog_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_out</item>
+    </style>
+    <style name="ThemeOverlay.FM.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowAnimationStyle">@style/Anim.Dialog</item>
+    </style>
+    <!-- centre pop-up whose card (rounded corners) is drawn by the code; the window itself is see-through -->
+    <style name="FM.CardDialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Dialog</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimAmount">0.4</item>
+    </style>
+    <style name="InfoPanel" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Panel</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimAmount">0.4</item>
+    </style>
+    <style name="InfoPreviewShape" parent="">
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="TA.Display.L" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Display.M" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Display.S" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Headline.L" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Headline.M" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Headline.S" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Title.L" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+    <style name="TA.Title.M" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+    <style name="TA.Title.S" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+    <style name="TA.Body.L" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Body.M" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Body.S" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+    </style>
+    <style name="TA.Chip" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/rubik_regular</item>
+        <item name="fontFamily">@font/rubik_regular</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="TA.Label.L" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+    <style name="TA.Label.M" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+    <style name="TA.Label.S" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/rubik_bold</item>
+        <item name="fontFamily">@font/rubik_bold</item>
+    </style>
+</resources>

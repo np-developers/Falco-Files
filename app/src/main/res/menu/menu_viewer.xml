@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- normal heading: Copy all + 3 dots (Edit mode, Share, QuickChat, Open with, Details, Bin) -->
+    <group android:id="@+id/grp_view">
+        <item android:id="@+id/vm_extract" app:actionLayout="@layout/action_extract" android:title="Extract" android:visible="false" app:showAsAction="always" />
+        <item android:id="@+id/vm_copy" android:icon="@drawable/ic_copy" android:title="Copy all" app:showAsAction="always" />
+        <item android:id="@+id/vm_more" android:icon="@drawable/ic_more" android:title="More" app:showAsAction="always" />
+    </group>
+    <!-- edit mode heading: Undo, Redo, Cancel and Apply edit (+ the back arrow) -->
+    <group android:id="@+id/grp_edit" android:visible="false">
+        <item android:id="@+id/vm_undo" android:icon="@drawable/ic_undo" android:title="Undo" app:showAsAction="always" />
+        <item android:id="@+id/vm_redo" android:icon="@drawable/ic_redo" android:title="Redo" app:showAsAction="always" />
+        <item android:id="@+id/vm_cancel" android:title="Cancel" app:showAsAction="always|withText" />
+        <item android:id="@+id/vm_apply" android:title="Apply edit" app:showAsAction="always|withText" />
+    </group>
+</menu>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the storage card of Home: page 1 = Device storage card, page 2 = "Other storages" card (swipe), two dots under it show which one is open -->
+<com.fm.files.StoragePager
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" />

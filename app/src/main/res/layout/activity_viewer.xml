@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <!-- landscape: the 3 dots' own background grows downward into this capsule (same colour, drawn in code by MediaViewerActivity.setCapsule).
+         It sits BEFORE the header in this FrameLayout, so the header (with the 3 dots / X on top) draws above it. -->
+    <LinearLayout
+        android:id="@+id/side"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:gravity="center_horizontal" android:orientation="vertical"
+        android:visibility="invisible">
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_lock" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Lock controls" app:icon="@drawable/ic_lock" app:iconTint="?attr/colorOnSecondaryContainer" />
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_full" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Full screen" app:icon="@drawable/ic_fullscreen" app:iconTint="?attr/colorOnSecondaryContainer" />
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_repeat" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Repeat" app:icon="@drawable/ic_repeat" app:iconTint="?attr/colorOnSecondaryContainer" />
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/s_speed" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Playback speed" app:icon="@drawable/ic_speed" app:iconTint="?attr/colorOnSecondaryContainer" />
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/s_shot" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Capture" app:icon="@drawable/ic_v_capture" app:iconTint="?attr/colorOnSecondaryContainer" />
+    </LinearLayout>
+
+    <!-- top bar: back, day (Today / Yesterday / 25 December) with the time underneath, (video) capture / rotate / 3 dots -->
+    <LinearLayout
+        android:id="@+id/top"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_glass_top"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="4dp" android:paddingEnd="4dp" android:paddingBottom="8dp">
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_back" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Back" app:icon="@drawable/ic_back" app:iconTint="?attr/colorOnSurface" />
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:id="@+id/title_box" android:layout_marginStart="4dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView
+                android:id="@+id/v_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:ellipsize="middle" android:fontFamily="@font/rubik_bold" android:maxLines="1"
+                android:textColor="?attr/colorOnSurface" android:textSize="17sp" />
+            <TextView
+                android:id="@+id/v_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="12sp" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_shot" style="@style/Widget.FM.IconButton.Glass"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Capture" app:icon="@drawable/ic_v_capture" android:visibility="gone" />
+        <!-- top right: rotate (left) + 3 dots (right edge). landscape: one split capsule, 2.5dp gap (drawn by SplitPill), touch expands the pressed half.
+             portrait: plain buttons, no background -->
+        <com.fm.files.SplitPill
+            android:id="@+id/tr_pill"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_rotate" style="@style/Widget.FM.IconButton.Glass"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Rotate" app:icon="@drawable/ic_v_rotate" android:visibility="gone" />
+            <View
+                android:id="@+id/tr_gap"
+                android:layout_width="2.5dp" android:layout_height="1dp" />
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_vmore" style="@style/Widget.FM.IconButton.Glass"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="More" app:icon="@drawable/ic_more" android:visibility="gone" />
+        </com.fm.files.SplitPill>
+    </LinearLayout>
+
+    <!-- locked: only this button is left (top right corner, portrait and landscape; margins set in code); tap the screen to show it, tap it to unlock -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_unlock" style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|end" android:layout_marginTop="8dp" android:layout_marginEnd="8dp"
+        android:alpha="0" android:contentDescription="Unlock" app:icon="@drawable/ic_lock"
+        android:visibility="gone" />
+
+    <!-- picture of the last screenshot (tap = open) -->
+    <!-- the screenshot's own ratio (max 120dp), bottom left, material border + very soft shadow -->
+    <ImageView
+        android:id="@+id/shot_prev"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start" android:layout_marginStart="16dp" android:layout_marginBottom="190dp"
+        android:adjustViewBounds="true" android:maxWidth="120dp" android:maxHeight="120dp"
+        android:alpha="0" android:background="@drawable/bg_shot_prev" android:clipToOutline="true" android:elevation="2dp"
+        android:contentDescription="Screenshot saved" android:padding="3dp"
+        android:scaleType="fitCenter" android:visibility="gone" />
+
+    <!-- white flash when a screenshot is taken -->
+    <View
+        android:id="@+id/flash"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:alpha="0" android:background="#FFFFFF"
+        android:clickable="false" android:focusable="false" android:importantForAccessibility="no" />
+
+    <!-- speed: one compact row (0.5x .. 4x), opened from the speed button; not a big card -->
+    <LinearLayout
+        android:id="@+id/speed_bar"
+        android:layout_width="300dp" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="200dp"
+        android:background="@drawable/bg_speed_bar" android:gravity="center_vertical"
+        android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:paddingTop="12dp" android:paddingBottom="12dp" android:visibility="gone">
+        <TextView
+            android:id="@+id/speed_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="52dp" android:gravity="center" android:text="1x"
+            android:textColor="?attr/colorOnSurface" android:textSize="14sp" android:textStyle="bold" />
+        <SeekBar
+            android:id="@+id/speed_seek" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:max="14" />
+    </LinearLayout>
+
+    <!-- play / pause in the middle of the picture: Material 3 Expressive tonal icon button (same look + press effect as the others), one size bigger -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_play"
+        style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+        app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.IconButton.Medium"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:contentDescription="Play / pause" app:icon="@drawable/ic_pause" app:iconSize="32dp"
+        android:visibility="invisible" />
+
+    <!-- bottom: (video only) sound + split capsule + time + seek bar (no background); then the Share / Edit / Bin / 3 dots bar (dark surface, full width) -->
+    <LinearLayout
+        android:id="@+id/bottom"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/vrow"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- sound on / off on the left, played / total (h:mm:ss) on the right: all above the line -->
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_mute" style="@style/Widget.FM.IconButton.Glass"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:contentDescription="Sound on / off" app:icon="@drawable/ic_volume_on" />
+                </LinearLayout>
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+                <TextView
+                    android:id="@+id/t_cur"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_bold" android:text="0:00"
+                    android:textColor="#FFFFFF" android:textSize="12sp" />
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_bold" android:text=" / "
+                    android:textColor="#B3FFFFFF" android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/t_tot"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:fontFamily="@font/rubik_bold" android:text="0:00"
+                    android:textColor="#B3FFFFFF" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- the line: Material 3 slider in the theme colours (no fixed white) -->
+            <com.google.android.material.slider.Slider
+                android:id="@+id/seek"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:contentDescription="Seek"
+                android:valueFrom="0.0" android:valueTo="1.0" android:value="0.0"
+                app:labelBehavior="floating" app:labelStyle="@style/Widget.FM.SliderLabel"
+                app:trackHeight="8dp" app:thumbHeight="28dp" app:thumbWidth="4dp" app:trackStopIndicatorSize="0dp" />
+        </LinearLayout>
+
+        <!-- Share / Edit / Bin / 3 dots (portrait): plain icons, no background; landscape: hidden, the right column is used -->
+        <LinearLayout
+            android:id="@+id/opts"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_bottom" android:paddingTop="8dp" android:paddingBottom="8dp"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_share" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:contentDescription="Share" app:icon="@drawable/ic_share" app:iconTint="?attr/colorOnSurface" android:layout_gravity="center" />
+            </FrameLayout>
+            <FrameLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_edit" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:contentDescription="Edit" app:icon="@drawable/ic_edit" app:iconTint="?attr/colorOnSurface" android:layout_gravity="center" />
+            </FrameLayout>
+            <FrameLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_bin" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:contentDescription="Move to Bin" app:icon="@drawable/ic_delete" app:iconTint="?attr/colorOnSurface" android:layout_gravity="center" />
+            </FrameLayout>
+            <FrameLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_more" style="@style/Widget.Material3Expressive.Button.IconButton.Standard"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:contentDescription="More" app:icon="@drawable/ic_more" app:iconTint="?attr/colorOnSurface" android:layout_gravity="center" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

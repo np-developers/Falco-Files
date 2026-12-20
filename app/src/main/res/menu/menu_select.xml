@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <group android:id="@+id/grp_select">
+        <item android:id="@+id/action_binrestore" android:icon="@drawable/ic_restore" android:title="Restore" app:showAsAction="never" />
+        <item android:id="@+id/action_bindelete" android:icon="@drawable/ic_delete" android:title="Delete permanently" app:showAsAction="never" />
+        <item android:id="@+id/action_share" android:icon="@drawable/ic_share" android:title="Share" app:showAsAction="always" />
+        <item android:id="@+id/action_appmore" android:icon="@drawable/ic_more" android:title="More" app:showAsAction="always" />
+        <item android:id="@+id/action_delete" android:icon="@drawable/ic_delete" android:title="Delete" app:showAsAction="never" />
+        <item android:id="@+id/action_openwith" android:icon="@drawable/ic_open" android:title="Open with…" app:showAsAction="never" />
+        <item android:id="@+id/action_qc" android:icon="@drawable/ic_quickchat" android:title="QuickChat" app:showAsAction="never" />
+        <item android:id="@+id/action_moveto" android:icon="@drawable/ic_move_to" android:title="Move to…" app:showAsAction="never" />
+        <item android:id="@+id/action_copyto" android:title="Copy to…" app:showAsAction="never" />
+        <item android:id="@+id/action_tag" android:title="Tag" app:showAsAction="never" />
+        <item android:id="@+id/action_rename" android:title="Rename" app:showAsAction="never" />
+        <item android:id="@+id/action_zip" android:title="Compress" app:showAsAction="never" />
+        <item android:id="@+id/action_unzip" android:title="Extract" app:showAsAction="never" />
+        <item android:id="@+id/action_shortcut" android:icon="@drawable/ic_shortcut" android:title="Add shortcut" app:showAsAction="never" />
+        <item android:id="@+id/action_bubble" android:icon="@drawable/ic_bubble" android:title="Floating bubble" app:showAsAction="never" />
+        <item android:id="@+id/action_details" android:title="Details" app:showAsAction="never" />
+        <item android:id="@+id/action_safe" android:title="Move to Safe folder" app:showAsAction="never" />
+        <item android:id="@+id/action_restore" android:title="Restore from Safe folder" app:showAsAction="never" />
+        <item android:id="@+id/action_all" android:icon="@drawable/ic_sel_all" android:title="Select all" app:showAsAction="always" />
+    </group>
+</menu>

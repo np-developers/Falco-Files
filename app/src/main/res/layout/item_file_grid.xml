@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.CardView.Filled"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <com.fm.files.SafeImageView
+            android:id="@+id/thumb"
+            android:layout_width="0dp" android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ThumbShape" />
+
+        <!-- Download / Documents folder: a white symbol on the folder itself -->
+        <ImageView
+            android:id="@+id/badge" android:layout_width="30dp" android:layout_height="30dp"
+            android:importantForAccessibility="no" android:visibility="gone"
+            android:src="@drawable/ic_download" app:tint="#FFFFFF"
+            app:layout_constraintBottom_toBottomOf="@id/thumb"
+            app:layout_constraintEnd_toEndOf="@id/thumb"
+            app:layout_constraintStart_toStartOf="@id/thumb"
+            app:layout_constraintTop_toTopOf="@id/thumb"
+            app:layout_constraintVertical_bias="0.62" />
+
+        <!-- video length: white text on a see-through black pill, bottom-left of the picture -->
+        <TextView
+            android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_duration" android:fontFamily="@font/rubik_bold"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="2.5dp" android:paddingBottom="2.5dp"
+            android:textColor="#FFFFFF" android:textSize="10.5sp" android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/thumb"
+            app:layout_constraintStart_toStartOf="@id/thumb" />
+
+        <ImageView
+            android:id="@+id/check"
+            android:layout_width="22dp" android:layout_height="22dp"
+            android:layout_margin="8dp" android:background="@drawable/bg_check_badge"
+            android:importantForAccessibility="no" android:padding="4dp"
+            android:scaleX="0" android:scaleY="0" android:src="@drawable/ic_check_sel" app:tint="@color/check_tick"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/tagdot"
+            android:layout_width="18dp" android:layout_height="18dp"
+            android:layout_margin="9dp" android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/thumb"
+            app:layout_constraintTop_toTopOf="@id/thumb" />
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:ellipsize="end" android:fontFamily="@font/rubik_medium" android:maxLines="2"
+            android:gravity="center_horizontal" android:textAlignment="center"
+            android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="4dp"
+            android:textColor="?attr/colorOnSurface" android:textSize="12.5sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/thumb" />
+
+        <TextView
+            android:id="@+id/sub"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:ellipsize="end" android:maxLines="1"
+            android:gravity="center_horizontal" android:textAlignment="center"
+            android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="1dp" android:paddingBottom="8dp"
+            android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11.5sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/name" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

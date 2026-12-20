@@ -1,0 +1,76 @@
+PLAY STORE UPLOAD - FileManager (v231)
+======================================
+
+A) BUILD (AAB file; Play does NOT take an APK)
+-----------------------------------------------
+1. Upload key banao (sirf ek baar; file aur passwords SAMBHAL kar rakho, kho gaya to update nahi kar sakoge):
+     keytool -genkeypair -v -keystore upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+2. FileManager/keystore.properties banao (settings.gradle ke bagal me; kisi ko share mat karo):
+     storeFile=upload-key.jks
+     storePassword=<tumhara password>
+     keyAlias=upload
+     keyPassword=<tumhara password>
+3. Build:
+     ./gradlew :app:bundleRelease
+   File: app/build/outputs/bundle/release/app-release.aab  -> Play Console me upload karo.
+4. Upload se pehle release APK bhi phone par chala kar dekho (R8 shrink ON hai):
+     ./gradlew :app:assembleRelease   (app/build/outputs/apk/release/)
+5. Play Console me "Play App Signing" ON rakho (default). Tumhari key sirf "upload key" hai.
+6. SDK: compileSdk/targetSdk 36 hain (Play ab 36 maangta hai). Android SDK me "Android 16 (API 36)" platform install hona chahiye.
+   Agar Gradle compileSdk 36 par shikayat kare: build.gradle (root) me AGP 8.9.1 aur gradle-wrapper.properties me gradle-8.11.1 kar do.
+
+B) PERMISSIONS - kya badla
+--------------------------
+HATAYI (Play me restricted / review ke bina reject hoti):
+  - QUERY_ALL_PACKAGES  -> <queries> se replace (launcher apps, QuickChat, Chrome, file-open handlers).
+        Asar: Apps page me sirf wo apps dikhte hain jinka launcher icon hai (background-only system packages nahi).
+  - PACKAGE_USAGE_STATS -> (v278) WAPAS ON. Large apps / Unused filter ko asli app size (data + cache) aur last-used time chahiye.
+        Ye user Settings > Usage access me khud allow karta hai; Play Console me declaration chahiye (neeche C-6).
+RAKHI (file manager ka core kaam; Play Console me declaration chahiye - neeche text):
+  - MANAGE_EXTERNAL_STORAGE      (All files access)
+  - REQUEST_INSTALL_PACKAGES     (APK file kholna)
+  - FOREGROUND_SERVICE_SPECIAL_USE (Local web server + FTP server)
+  - FOREGROUND_SERVICE_MEDIA_PLAYBACK (music player)
+  - normal wali: INTERNET, WAKE_LOCK, ACCESS_WIFI_STATE, ACCESS_NETWORK_STATE, SET_WALLPAPER, POST_NOTIFICATIONS, REQUEST_DELETE_PACKAGES, FOREGROUND_SERVICE
+
+C) PLAY CONSOLE - Declarations (App content / Policy section). English me paste karo:
+------------------------------------------------------------------------------------
+1) All files access (MANAGE_EXTERNAL_STORAGE) - Core functionality: "File manager"
+   "FileManager is a file manager. Its core purpose is to let the user browse, search, open, copy, move, rename, delete, compress/extract and organize
+    files and folders anywhere on the device's shared storage (including other apps' public folders such as Download, DCIM, WhatsApp media). Media-only
+    access (Photo picker / MediaStore) cannot list or manage non-media files and folders, so All files access is required for the app to work."
+   (Play ke "permitted use cases" me "File managers" likha hai.)
+2) Install packages (REQUEST_INSTALL_PACKAGES)
+   "FileManager lists APK files in storage. When the user taps an APK, the app hands it to the system package installer, which shows the
+    system install prompt. The app never installs anything silently or in the background."
+3) Foreground service - special use (WebServerService, FtpService)
+   WebServerService: "Local web server so HTML files and projects open in the browser. Started only when the user taps Open; runs only on loopback and stops by itself."
+   FtpService: "FTP server so the user can copy files to/from a computer over Wi-Fi. Started and stopped only by the user (visible notification with a Stop action)."
+   Play isme ek chhota demo video (YouTube link, unlisted) bhi maang sakta hai: user ke tap se service start hote hue dikhao.
+4) Foreground service - media playback (MusicService): "Plays the user's audio files with a notification and lock-screen controls."
+6) Usage access (PACKAGE_USAGE_STATS) - Core functionality: "Storage management / file manager"
+   "FileManager shows the real storage size of each installed app (app + data + cache) in its Large apps list and finds apps not opened for 3 months,
+    so the user can free space. The data is read only on the device, is never stored on a server and never shared. The user grants it
+    in system Settings > Usage access and can use the rest of the app without it."
+   (Play me video maang sakta hai: Clean > Large apps > Allow usage access > Settings dikhao.)
+5) Permission INTERNET: local servers (127.0.0.1 / Wi-Fi FTP). App koi data server par nahi bhejta.
+
+D) DATA SAFETY form
+-------------------
+  - Data collected: None.  Data shared: None.
+  - Data encrypted in transit: n/a.  Users can request deletion: n/a (no data leaves the device).
+  - (Sab kuch phone par rehta hai: files, tags, settings, crash log phone ke Downloads me.)
+
+E) PRIVACY POLICY (URL zaroori hai - All files access ki wajah se). Neeche ka text kisi bhi free page par (GitHub Pages / Google Sites) daal do:
+-------------------------------------------------------------------------------------------------------------------------------------------
+  "FileManager does not collect, store on a server, share or sell any personal data. All information (file lists, tags, settings, thumbnails)
+   stays on your device. The app needs All files access only to show and manage the files you choose to open. It uses the network only for the
+   optional local web server and FTP server that you start yourself. Contact: <tumhari email>"
+
+F) STORE LISTING - rejection se bachne ke liye
+-----------------------------------------------
+  - App ka naam / icon "Files by Google", "Google", "Samsung", "Xiaomi" jaisa na ho (impersonation = reject).
+  - Description me wahi features likho jo app me hain (no "boost / speed up phone / clean RAM" jaise jhoothe claims).
+  - Screenshots app ke asli screens ke hon.
+  - Target audience: 13+/18+ (kids app mat chuno). Content rating questionnaire sach bharo.
+  - Pehli baar personal account hai to 12 testers x 14 din closed testing zaroori ho sakta hai (account type par depend).

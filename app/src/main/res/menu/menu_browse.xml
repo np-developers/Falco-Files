@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <group android:id="@+id/grp_browse">
+        <item android:id="@+id/action_search" android:icon="@drawable/ic_search" android:title="Search" app:showAsAction="always" />
+        <item android:id="@+id/action_view" android:icon="@drawable/ic_grid_view" android:title="Grid / List view" app:showAsAction="always" />
+        <item android:id="@+id/action_sort" android:icon="@drawable/ic_filter_list" android:title="Filter" app:showAsAction="always" />
+        <item android:id="@+id/action_emptybin" android:title="Empty bin" app:showAsAction="never" />
+    </group>
+</menu>

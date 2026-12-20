@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/vroot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+    <!-- SurfaceView, not TextureView: the decoder writes straight to the screen layer (no GPU copy of every frame, no redraw of the page per frame).
+         That is what keeps 4K / 8K smooth. -->
+    <!-- starts 1 px big: a SurfaceView cuts a see-through hole in the window, and a full-page hole showed the screen BEHIND the viewer (the folder's pictures)
+         until the video size was known. fitVideo() gives it the real size as soon as the player reports it. -->
+    <SurfaceView
+        android:id="@+id/surface"
+        android:layout_width="1px" android:layout_height="1px"
+        android:layout_gravity="center" />
+    <ImageView
+        android:id="@+id/vthumb"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitCenter" />
+    <TextView
+        android:id="@+id/vsub"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="28dp" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_chip_dark" android:gravity="center"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="5dp"
+        android:shadowColor="#000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"
+        android:textColor="#FFFFFF" android:textSize="18sp" android:visibility="gone" />
+    <TextView
+        android:id="@+id/vhint"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="48dp" android:layout_marginEnd="48dp"
+        android:alpha="0" android:background="@drawable/bg_ctrl"
+        android:fontFamily="@font/rubik_bold" android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp"
+        android:textColor="#FFFFFF" android:textSize="16sp" />
+    <!-- brightness / volume level while the finger slides on the left / right side -->
+    <LinearLayout
+        android:id="@+id/vhud"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="110dp"
+        android:alpha="0" android:background="@drawable/bg_chip_dark"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="14dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+        <ImageView
+            android:id="@+id/vhud_icon"
+            android:layout_width="22dp" android:layout_height="22dp"
+            android:importantForAccessibility="no" android:src="@drawable/ic_brightness" />
+        <ProgressBar
+            android:id="@+id/vhud_bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="120dp" android:layout_height="6dp"
+            android:layout_marginStart="12dp" android:layout_marginEnd="12dp"
+            android:max="100" android:maxHeight="6dp" android:minHeight="6dp"
+            android:progressBackgroundTint="#55FFFFFF" android:progressTint="#FFFFFF" />
+        <TextView
+            android:id="@+id/vhud_text"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="40dp"
+            android:fontFamily="@font/rubik_bold" android:gravity="end"
+            android:textColor="#FFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+    <!-- hold = 2x speed: compact capsule, Material tonal background (a little see-through), "2x" + fast-forward icon in the theme colour -->
+    <LinearLayout
+        android:id="@+id/vboost"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="110dp"
+        android:alpha="0" android:background="@drawable/bg_boost_capsule"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp"
+        android:visibility="invisible">
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik_bold" android:text="2x"
+            android:textColor="?attr/colorOnSecondaryContainer" android:textSize="15sp" />
+        <ImageView
+            android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="4dp"
+            android:importantForAccessibility="no" android:src="@drawable/ic_fast_forward"
+            app:tint="?attr/colorOnSecondaryContainer" />
+    </LinearLayout>
+    <!-- playback info: resolution, codec, decoder, dropped frames -->
+    <TextView
+        android:id="@+id/vstats"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="12dp" android:layout_marginTop="96dp"
+        android:background="@drawable/bg_chip_dark" android:fontFamily="monospace"
+        android:padding="8dp" android:textColor="#FFFFFF" android:textSize="11sp" android:visibility="gone" />
+</FrameLayout>

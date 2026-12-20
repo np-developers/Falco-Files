@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_select" android:title="Select" />
+    <item android:id="@+id/action_binrestore" android:title="Restore" />
+    <item android:id="@+id/action_bindelete" android:title="Delete permanently" />
+    <item android:id="@+id/action_qc" android:title="Send via QuickChat" />
+    <item android:id="@+id/action_share" android:title="Share" />
+    <item android:id="@+id/action_copyto" android:title="Copy to…" />
+    <item android:id="@+id/action_moveto" android:title="Move to…" />
+    <item android:id="@+id/action_rename" android:title="Rename" />
+    <item android:id="@+id/action_zip" android:title="Compress" />
+    <item android:id="@+id/action_unzip" android:title="Extract" />
+    <item android:id="@+id/action_details" android:title="Details" />
+    <item android:id="@+id/action_tag" android:title="Tag" />
+    <item android:id="@+id/action_safe" android:title="Move to Safe folder" />
+    <item android:id="@+id/action_restore" android:title="Restore from Safe folder" />
+    <item android:id="@+id/action_delete" android:title="Move to Bin" />
+</menu>

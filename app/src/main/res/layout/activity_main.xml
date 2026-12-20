@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+
+    
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- search button + capsule: one centred group, a fixed gap between them -->
+    <LinearLayout
+        android:id="@+id/nav_group"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="16dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <com.fm.files.CapsuleNav
+            android:id="@+id/capsule"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView
+            android:id="@+id/search_fab"
+            android:layout_width="60dp" android:layout_height="60dp"
+            android:layout_marginStart="10dp"
+            android:padding="18dp" android:scaleType="fitCenter"
+            android:clickable="true" android:focusable="true"
+            android:contentDescription="Search files and folders"
+            android:src="@drawable/ic_search" />
+    </LinearLayout>
+
+    <com.fm.files.ClassicNav
+        android:id="@+id/classic"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:visibility="gone" />
+</FrameLayout>

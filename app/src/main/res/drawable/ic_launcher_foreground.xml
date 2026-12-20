@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground (colour): a folder with the eagle (same as the app heading) sitting inside it, both centred in the 66dp safe zone of the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- v328: folder + eagle shrunk to 85% around the centre so round / squircle launcher masks never clip them -->
+    <group android:scaleX="0.85" android:scaleY="0.85" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FFD6E4FF" android:pathData="M33,32 L46,32 C48,32 49.5,32.8 50.8,34.2 L53,36.6 C53.6,37.3 54.5,37.7 55.5,37.7 L75,37.7 C77.8,37.7 80,39.9 80,42.7 L80,70 C80,72.8 77.8,75 75,75 L33,75 C30.2,75 28,72.8 28,70 L28,37 C28,34.2 30.2,32 33,32 Z" />
+        <group android:scaleX="0.048" android:scaleY="0.048" android:translateX="29.86" android:translateY="32.04">
+            <path android:fillColor="#FF0B2F73"
+                android:pathData="M322,394 C252,442 212,508 194,582 C226,558 256,538 284,520 C312,462 342,418 412,355 C378,368 350,380 322,394 Z" />
+            <path android:fillColor="#FF1F6BE8"
+                android:pathData="M236,305 C330,235 432,216 512,218 C632,220 726,280 778,348 C786,358 776,370 758,378 C705,335 615,305 515,312 C460,325 412,355 368,385 C290,398 215,425 140,463 C205,390 285,335 374,297 C325,297 280,300 236,305 Z" />
+            <path android:fillColor="#FF0B2F73" android:fillType="evenOdd"
+                android:pathData="M412,355 C455,330 488,315 515,312 C605,322 678,358 734,378 C700,418 648,438 602,435 C565,432 548,398 548,352 C495,342 452,346 412,355 Z M582,358 C576,392 598,416 626,414 C635,413 642,407 645,400 C620,404 604,386 608,367 C598,363 590,360 582,358 Z" />
+            <path android:fillColor="#FF0B2F73"
+                android:pathData="M520,472 C595,485 672,500 748,508 C630,535 535,630 535,740 C535,775 545,802 560,822 C500,785 444,720 444,680 C444,642 490,595 542,556 C485,578 430,620 384,666 C410,580 462,512 520,472 Z" />
+            <path android:fillColor="#FF1F6BE8"
+                android:pathData="M211,670 C245,565 385,472 520,472 C435,535 376,645 368,715 C366,738 378,756 395,770 C340,715 275,685 211,670 Z" />
+            <path android:fillColor="#FFF2A900"
+                android:pathData="M627,476 C665,445 705,425 730,395 C745,378 762,377 778,378 C830,382 866,435 866,495 C866,528 852,555 831,575 C840,545 832,515 795,492 C745,463 678,465 627,476 Z" />
+            <path android:fillColor="#FF0B2F73"
+                android:pathData="M762,412 C762,404 778,405 792,415 C803,423 809,434 810,440 C795,428 778,425 765,422 C761,420 761,416 762,412 Z" />
+        </group>
+    </group>
+</vector>

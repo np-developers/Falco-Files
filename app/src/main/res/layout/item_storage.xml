@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.CardView.Filled"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardBackgroundColor="?attr/colorSurface"
+    app:cardCornerRadius="32dp" app:cardElevation="0dp">
+
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="0dp">
+
+        <com.fm.files.EagleView
+            android:id="@+id/eagle"
+            android:layout_width="190dp" android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout
+                    android:layout_width="38dp" android:layout_height="38dp"
+                    android:background="@drawable/bg_storage_icon">
+                    <ImageView
+                        android:id="@+id/icon" android:layout_width="22dp" android:layout_height="22dp"
+                        android:layout_gravity="center" android:importantForAccessibility="no"
+                        app:tint="?attr/colorOnPrimaryContainer" />
+                </FrameLayout>
+                <TextView
+                    android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:ellipsize="end" android:fontFamily="@font/rubik_bold" android:maxLines="1"
+                    android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp"
+                    android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="0.5sp"
+                    android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/big" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/rubik_bold" android:includeFontPadding="false"
+                android:textColor="?attr/colorOnSurface" android:textSize="30sp" />
+            <TextView
+                android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="12sp" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/bar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:max="100"
+                app:indicatorColor="?attr/colorPrimary"
+                app:indicatorTrackGapSize="0dp"
+                app:trackStopIndicatorSize="0dp"
+                app:trackColor="?attr/colorPrimaryContainer"
+                app:trackCornerRadius="8dp" app:trackThickness="12dp" />
+        </LinearLayout>
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

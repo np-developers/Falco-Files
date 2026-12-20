@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2x hold capsule: Material tonal colour, a little see-through -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/fm_btn_tonal_glass" />
+    <corners android:radius="50dp" />
+</shape>

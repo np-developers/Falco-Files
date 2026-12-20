@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="Profile" app:navigationIcon="@drawable/ic_back"
+        app:titleTextAppearance="@style/ToolbarTitleSmall" />
+    <ScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:overScrollMode="never">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="8dp" android:paddingBottom="32dp">
+
+            <!-- profile photo (tap to change) -->
+            <FrameLayout
+                android:layout_width="120dp" android:layout_height="120dp"
+                android:layout_gravity="center_horizontal" android:layout_marginTop="8dp">
+                <com.fm.files.AvatarView
+                    android:id="@+id/avatar"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:contentDescription="Change profile photo" />
+                <ImageView
+                    android:id="@+id/badge"
+                    android:layout_width="40dp" android:layout_height="40dp"
+                    android:layout_gravity="bottom|end" android:padding="9dp"
+                    android:background="@drawable/bg_badge"
+                    android:src="@drawable/ic_camera" app:tint="?attr/colorOnPrimary"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <!-- name + remove photo: list rows with the same card look as the Settings page (built in ProfileEditActivity) -->
+            <LinearLayout
+                android:id="@+id/profileHost"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

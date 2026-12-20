@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_shortcut"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/sc_add"
+        android:shortcutLongLabel="@string/sc_add">
+        <intent
+            android:action="com.fm.files.action.ADD_SHORTCUT"
+            android:targetPackage="com.fm.files"
+            android:targetClass="com.fm.files.ShortcutPickActivity" />
+    </shortcut>
+</shortcuts>

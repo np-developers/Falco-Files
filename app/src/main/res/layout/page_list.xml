@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/pg_header"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:minHeight="54dp" android:paddingStart="22dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+        <LinearLayout
+            android:id="@+id/pg_titlecol"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/pg_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="@font/rubik_bold" android:maxLines="1"
+                android:textColor="?attr/colorOnSurface" android:textSize="24sp" />
+            <TextView
+                android:id="@+id/pg_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:ellipsize="end" android:maxLines="1"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp" />
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/pg_search_card"
+            style="@style/Widget.Material3.CardView.Filled"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:layout_marginStart="2dp" android:layout_marginEnd="4dp"
+            android:visibility="gone"
+            app:cardCornerRadius="24dp" app:cardElevation="0dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="12dp" android:paddingEnd="12dp">
+                <ImageView
+                    android:id="@+id/pg_search_icon"
+                    android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp"
+                    android:contentDescription="Search" android:src="@drawable/ic_search"
+                    app:tint="?attr/colorOnSurface" />
+                <EditText android:importantForAutofill="no"
+                    android:id="@+id/pg_search"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:background="@null" android:imeOptions="actionSearch" android:inputType="text"
+                    android:maxLines="1" android:paddingStart="6dp" android:paddingEnd="4dp" android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant" android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <ImageButton
+            android:id="@+id/pg_new" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_more_ripple" android:contentDescription="New tag"
+            android:src="@drawable/ic_add" android:visibility="gone" app:tint="?attr/colorOnSurfaceVariant" />
+        <ImageButton
+            android:id="@+id/pg_search_btn" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_more_ripple" android:contentDescription="Search"
+            android:src="@drawable/ic_search" app:tint="?attr/colorOnSurfaceVariant" />
+        <ImageButton
+            android:id="@+id/pg_view" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_more_ripple" android:contentDescription="Grid / list"
+            android:src="@drawable/ic_grid_view" app:tint="?attr/colorOnSurfaceVariant" />
+        <ImageButton
+            android:id="@+id/pg_more" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_more_ripple" android:contentDescription="More"
+            android:src="@drawable/ic_more" app:tint="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+
+    <FrameLayout
+        android:id="@+id/pg_slot" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <com.fm.files.ChipScroll
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:overScrollMode="never"
+        android:paddingTop="10dp" android:paddingBottom="6dp">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/pg_chips" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    </com.fm.files.ChipScroll>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/pg_refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/pg_rv" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingStart="6dp" android:paddingEnd="6dp"
+            android:paddingBottom="100dp" />
+        <com.fm.files.FastScroller android:id="@+id/pg_fast" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <LinearLayout
+            android:id="@+id/pg_empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:orientation="vertical" android:padding="40dp"
+            android:paddingBottom="120dp" android:visibility="gone">
+            <ImageView
+                android:id="@+id/pg_empty_icon" android:layout_width="64dp" android:layout_height="64dp"
+                android:alpha=".6" app:tint="?attr/colorPrimary" />
+            <TextView
+                android:id="@+id/pg_empty_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:gravity="center"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="15sp" />
+        </LinearLayout>
+    </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- horizontal: slim heading, the hint + reset button on the left, the list on the right (everything fits the short screen) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="40dp"
+        app:contentInsetStartWithNavigation="0dp"
+        app:navigationIcon="@drawable/ic_back"
+        app:titleTextAppearance="@style/ToolbarTitleTiny" />
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center_vertical" android:orientation="vertical"
+            android:paddingStart="24dp" android:paddingEnd="12dp">
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingBottom="14dp"
+                android:text="Hold the handle and drag to change the order. It is saved as you go."
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="?attr/textAppearanceBodyMedium" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReset"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Reset to default order" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3"
+            android:clipToPadding="false" android:overScrollMode="never"
+            android:paddingStart="12dp" android:paddingEnd="24dp"
+            android:paddingTop="4dp" android:paddingBottom="12dp" />
+    </LinearLayout>
+</LinearLayout>

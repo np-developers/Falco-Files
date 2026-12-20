@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Falco Files</string>
+    <string name="sc_add">Add shortcut</string>
+    <string name="wg_desc">Open a file or folder from the home screen</string>
+</resources>

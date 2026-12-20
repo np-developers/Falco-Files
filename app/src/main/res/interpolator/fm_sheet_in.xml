@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bottom sheet enter: starts moving right away, glides, lands softly (no sudden snap in the first few ms) -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.25" android:controlY1="0.5" android:controlX2="0.3" android:controlY2="1" />

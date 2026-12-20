@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="pinch_grid" type="id" />
+    <item name="slide_in" type="id" />
+    <item name="fm_ext_margin" type="id" />
+    <item name="fm_ext_pad" type="id" />
+    <item name="fm_ext_clip" type="id" />
+    <item name="grant" type="id" />
+    <item name="fm_side_pad" type="id" />
+    <item name="fm_side_on" type="id" />
+</resources>

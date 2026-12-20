@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.CardView.Filled"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="0dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:gravity="center_vertical|bottom" android:orientation="horizontal"
+        android:paddingStart="18dp" android:paddingEnd="12dp" android:paddingBottom="2dp">
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+            android:ellipsize="end" android:fontFamily="@font/rubik_bold" android:gravity="center_vertical"
+            android:maxLines="1" android:textStyle="bold" android:textColor="?attr/colorPrimary" android:textSize="15sp" />
+        <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+            <ImageView
+                android:id="@+id/selall"
+                android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center"
+                android:contentDescription="Select all" android:src="@drawable/ic_check_circle" />
+            <FrameLayout
+                android:id="@+id/selwrap"
+                android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/ring" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:importantForAccessibility="no" android:src="@drawable/bg_ring" />
+                <ImageView
+                    android:id="@+id/check"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:background="@drawable/bg_check_round" android:importantForAccessibility="no"
+                    android:padding="4dp" android:scaleX="0" android:scaleY="0"
+                    android:src="@drawable/ic_check_sel" app:tint="@color/check_tick" android:visibility="gone" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <View
+        android:id="@+id/hline"
+        android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="18dp" android:layout_marginEnd="12dp"
+        android:background="?attr/colorOutlineVariant" android:alpha=".55"
+        android:visibility="gone" />
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

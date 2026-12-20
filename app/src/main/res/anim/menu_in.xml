@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- drop-down menu: quick fade + a short float down -->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:shareInterpolator="false">
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="280" android:interpolator="@interpolator/fm_soft" />
+    <translate android:fromYDelta="-2%" android:toYDelta="0" android:duration="280" android:interpolator="@interpolator/fm_soft" />
+</set>
